@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Herfy Training System</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;background:#eef1f5;font-size:10px}
+.bar{background:linear-gradient(135deg,#0d1b3e,#1a3a6b);padding:5px 10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;position:sticky;top:0;z-index:999}
+.br{display:flex;align-items:center;gap:4px;color:#fff;font-size:11px;font-weight:700}.bb{background:#e8b830;color:#0d1b3e;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:800}
+.ts{display:flex;gap:2px;flex-wrap:wrap}.tb{padding:3px 6px;border:none;border-radius:3px;font-family:inherit;font-size:8px;font-weight:600;cursor:pointer;background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)}.tb:hover{background:rgba(255,255,255,.2);color:#fff}.tb.a{background:#e8b830;color:#0d1b3e}
+.pbtn{padding:3px 6px;border:1px solid #e8b830;border-radius:3px;background:0 0;color:#e8b830;font-size:8px;font-weight:700;cursor:pointer}.pbtn:hover{background:#e8b830;color:#0d1b3e}
+.sbtn{padding:3px 6px;border:1px solid #4CAF50;border-radius:3px;background:0 0;color:#4CAF50;font-size:8px;font-weight:700;cursor:pointer}.sbtn:hover{background:#4CAF50;color:#fff}
+.cnt{max-width:1250px;margin:6px auto;padding:0 6px}.pg{background:#fff;border-radius:3px;padding:8px;box-shadow:0 1px 5px rgba(0,0,0,.06);display:none;overflow-x:auto}.pg.a{display:block}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:1px 3px;text-align:center;font-size:9px;font-family:Arial}
+input,select,textarea{border:none;padding:1px 2px;font-family:inherit;font-size:8px;outline:none;width:100%;background:transparent}input:focus,textarea:focus{background:#fffde8}
+.ctl{display:flex;align-items:center;gap:3px;flex-wrap:wrap}.ctl label{font-weight:700;font-size:8px}.ctl input,.ctl select{width:auto;padding:2px 4px;border:1.5px solid #0d1b3e!important;border-radius:3px;font-size:9px;font-weight:600;background:#fff}
+.sbox{max-width:550px;margin:20px auto;padding:20px;background:#fff;border-radius:8px;box-shadow:0 2px 15px rgba(0,0,0,.1)}.sbox h2{color:#0d1b3e;font-size:18px;margin-bottom:10px;text-align:center}
+.sf{margin-bottom:8px}.sf label{display:block;font-weight:700;font-size:11px;margin-bottom:2px}.sf input{width:100%;padding:8px;border:2px solid #ccc!important;border-radius:5px;font-size:12px;background:#fff}
+.sxb{width:100%;padding:10px;background:#0d1b3e;color:#fff;border:none;border-radius:5px;font-size:13px;font-weight:700;cursor:pointer;margin-top:6px}
+.sof{width:100%;padding:10px;background:#666;color:#fff;border:none;border-radius:5px;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px}
+.cttl{font-family:Tahoma;font-size:16px;font-weight:700;text-align:center;padding:4px;border:2px solid #000;border-bottom:1px solid #000}
+.cinfo{display:flex;border:2px solid #000;border-top:none;font-family:Tahoma;font-size:10px;font-weight:700}.cinfo>div{padding:3px 8px}.cinfo .mo{margin-left:auto}
+.wk{border-left:2px solid #000;border-right:2px solid #000;border-bottom:2px solid #000}.wk td,.wk th{border:1px solid #000;font-size:9px}.wk td.lb{text-align:left;font-family:Tahoma;font-size:9px;font-weight:700;width:110px;border-left:2px solid #000}.wk th.dy{font-size:10px;font-weight:700}.wk td input{text-align:center;font-size:9px}
+.cfoot{border:2px solid #000;border-top:none;display:grid;grid-template-columns:auto 1fr;font-size:10px}.cfoot>div{padding:2px 6px}.cfoot>div:first-child{border-right:2px solid #000}
+.empg{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0}.eb{padding:3px 6px;border:1px solid #0d1b3e;border-radius:3px;background:#f0f4f8;cursor:pointer;font-size:8px;font-weight:600}.eb:hover{background:#0d1b3e;color:#fff}.eb.sel{background:#4CAF50;color:#fff;border-color:#4CAF50}.eb .en{font-size:6px;color:#888;display:block}.eb.sel .en{color:#cfc}
+.ftit{font-family:Garamond,serif;font-size:28px;font-weight:700;text-align:center;padding:6px 0}
+.frow{display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid #000;padding:3px 5px;align-items:center;font-family:Garamond,serif;font-size:12px}.frow label{font-weight:700}.frow input{font-family:Garamond,serif;font-size:12px;text-align:center}
+.f3{display:grid;grid-template-columns:1fr 1.4fr 1fr;border:1px solid #000;margin:5px 0;font-family:Garamond,serif}.f3>div{padding:3px;border-right:1px solid #000}.f3>div:last-child{border:none}.f3 h4{background:#d8d8d8;margin:-3px -3px 3px;padding:2px 4px;font-size:11px;border-bottom:1px solid #000}.f3 .sp h4{background:#c0c0c0}
+.fsec{font-family:Garamond,serif;font-size:20px;font-weight:700;text-align:center;padding:5px 0;border-top:1px solid #000;margin-top:5px}
+.ftbl th{background:#c0c0c0;font-family:Garamond,serif;font-size:12px}.ftbl td.cn{background:#deeaf6;font-weight:700;text-align:left;font-family:Garamond,serif;font-size:11px}
+.flt th{background:#c0c0c0;font-family:Garamond,serif;font-size:9px}.flt td.sn{background:#deeaf6;font-weight:700;text-align:left;font-family:Garamond,serif;font-size:9px}
+.ctit{font-size:13px;font-weight:700;color:#920000}.cbdy{display:grid;grid-template-columns:1fr 1.3fr;gap:6px}
+.cttbl th{font-size:9px;font-weight:700}.cttbl td.sn{text-align:left;font-weight:700;font-size:9px}
+.ectbl th{font-size:10px;font-weight:700}.ectbl td{font-size:9px;padding:1px}.ectbl input{font-size:9px}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;padding-top:4px;border-top:1px solid #000}.sigb{text-align:center}.sigl{border:none;border-bottom:1px solid #000;width:70%;text-align:center;font-weight:700;font-size:11px}.sigll{font-size:9px;color:#666;margin-top:1px;font-weight:700}
+.shdr th{background:#1155cc;color:#fff;font-size:10px;font-weight:700}
+.sctbl th{background:#4a86e8;color:#fff;font-size:6px;padding:1px}.sctbl td{font-size:6px;padding:1px}.sctbl td.off{background:#b6d7a8;font-weight:700}.sctbl td.vac{background:#ffd966;font-weight:700}.sctbl td.trf{background:#ea9999;font-weight:700}
+.mt td,.mt th{font-size:7px;padding:1px 2px}.mt th.dc{background:#d9d9d9;color:#0000ff;font-weight:700}.mt td.bk{background:#d9ead3;color:#c00;font-weight:700;font-size:6px}.mt td.sc{background:#fff2cc;font-weight:700}.mt td.do{background:#b7b7b7}.mt td.me{background:#ead1dc}.mt td.tk{background:#efefef;font-size:6px}.mt input{font-size:7px;text-align:center}
+.ob{border:1px solid #ccc;padding:3px;margin-bottom:3px;display:grid;grid-template-columns:1fr 1fr;gap:3px;font-size:7px}.ob h4{font-size:8px;margin-bottom:1px}.or2{display:flex;gap:2px;align-items:center;margin-bottom:1px}.or2 input[type=checkbox]{width:auto}
+.mtabs{display:flex;gap:2px;margin:4px 0;flex-wrap:wrap}.mtab{padding:3px 8px;border:1px solid #0d1b3e;border-radius:3px;background:#fff;cursor:pointer;font-size:9px;font-weight:700}.mtab:hover{background:#ddd}.mtab.act{background:#0d1b3e;color:#fff}
+.toast{position:fixed;bottom:20px;right:20px;background:#333;color:#fff;padding:10px 16px;border-radius:5px;font-size:11px;z-index:9999;display:none}
+.sv{position:fixed;top:55px;right:10px;background:#4CAF50;color:#fff;padding:2px 6px;border-radius:3px;font-size:8px;z-index:9999;display:none}
+@media print{.bar{display:none!important}body{background:#fff}.cnt{max-width:none;margin:0;padding:0}.pg{display:none!important;box-shadow:none;padding:3mm;margin:0}.pg.pa{display:block!important}@page{size:A4 landscape;margin:3mm}.empg,.eb,.ctl,.mtabs{display:none!important}
+.shdr th{background:#1155cc!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sctbl th{background:#4a86e8!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}td.off{background:#b6d7a8!important;print-color-adjust:exact}td.vac{background:#ffd966!important;print-color-adjust:exact}td.trf{background:#ea9999!important;print-color-adjust:exact}th.dc{background:#d9d9d9!important;print-color-adjust:exact}td.bk{background:#d9ead3!important;print-color-adjust:exact}td.sc{background:#fff2cc!important;print-color-adjust:exact}td.do{background:#b7b7b7!important;print-color-adjust:exact}td.me{background:#ead1dc!important;print-color-adjust:exact}td.tk{background:#efefef!important;print-color-adjust:exact}.ftbl th,.flt th{background:#c0c0c0!important;print-color-adjust:exact}td.cn,td.sn{background:#deeaf6!important;print-color-adjust:exact}.f3 h4{background:#d8d8d8!important;print-color-adjust:exact}.sp h4{background:#c0c0c0!important;print-color-adjust:exact}}
+</style></head><body>
+<div id="toast" class="toast"></div><div id="sv" class="sv">Saved</div>
+
+<div id="setupPage" class="sbox"><h2>Herfy Training System</h2><p style="text-align:center;color:#666;margin-bottom:10px">Multi-Branch Training Management</p>
+<div class="sf"><label>Database URL:</label><input id="sUrl" value="https://script.google.com/macros/s/AKfycbxshwp3TchMKeBtXCFMfBcsVo4ZXkgFFgq7FWhuBHRdISqqrNop8OJpXbEn40Hlmwr5qA/exec"></div>
+<div class="sf"><label>Branch #:</label><input id="sBranch" value="308" style="width:100px!important"></div>
+<button class="sxb" onclick="connectDB()">Connect to Database</button><button class="sof" onclick="startOffline()">Work Offline</button>
+<div style="background:#f5f5f5;padding:8px;border-radius:5px;margin-top:8px;font-size:10px">All data auto-saved. Persists across sessions.</div>
+<div id="savedBr"></div></div>
+
+<div id="mainApp" style="display:none">
+<div class="bar"><div class="br"><span>H#</span><span class="bb" id="brBdg">308</span></div>
+<div class="ts"><button class="tb a" onclick="go('cal',this)">Calendar</button><button class="tb" onclick="go('file',this)">Training File</button><button class="tb" onclick="go('tna',this)">CTNA</button><button class="tb" onclick="go('staff',this)">Staff</button><button class="tb" onclick="go('sch',this)">Schedule</button><button class="tb" onclick="go('mgr',this)">Manager</button></div>
+<div style="display:flex;gap:2px;align-items:center"><button class="sbtn" onclick="pullData()">Pull</button><button class="sbtn" onclick="pushData()">Push</button><button class="pbtn" onclick="doPrint()">Print</button></div></div>
+<div class="cnt">
+<div class="pg a" id="pg-cal"><div class="cttl" id="cTit">Crew Training Calendar H- 308</div><div class="cinfo"><div>Trainee Name: <span id="cTN"></span></div><div class="mo" id="cMo"></div></div><div class="ctl" style="padding:3px 0"><label>Month:</label><input type="month" id="calM" onchange="bCal()"></div><div class="empg" id="eG"></div><div id="calB" style="text-align:center;padding:10px;color:#666">Select an employee above</div><div class="cfoot"><div><b>Activities:</b> 1-Off floor 2-On floor 3-Practicing</div><div>4-Verification 5-Re-verification 6-Re-Training</div></div></div>
+<div class="pg" id="pg-file"><div id="fC"></div></div>
+<div class="pg" id="pg-tna"><div id="tC"></div></div>
+<div class="pg" id="pg-staff"><div style="font-size:18px;text-align:center;font-weight:700">Employee Roster</div><div style="font-size:11px;margin-bottom:3px">Store: <b id="sStr">308</b></div><table><thead class="shdr"><tr><th>No</th><th>Emp#</th><th>Name</th><th>Position</th><th>Date Join</th><th>Status</th><th>Remarks</th><th>Mobile</th><th>Email</th></tr></thead><tbody id="sB"></tbody></table><div style="margin-top:3px;text-align:right"><button onclick="addS()" style="padding:2px 5px;background:#1155cc;color:#fff;border:none;border-radius:2px;cursor:pointer;font-size:7px">+ Add</button></div></div>
+<div class="pg" id="pg-sch"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><b style="font-size:12px">Employee Schedule</b><div class="ctl"><label>Month:</label><input type="month" id="schM" onchange="bSch()"><label>View:</label><select id="schV" onchange="bSch()"><option value="month">Monthly</option><option value="week">Weekly</option></select></div></div><div id="schB"></div></div>
+<div class="pg" id="pg-mgr"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><b style="font-size:12px">Manager Schedule</b><div class="ctl"><label>Month:</label><input type="month" id="mgrM" onchange="bMgr()"></div></div><div class="ob"><div><h4>Objectives</h4><div style="color:red;font-size:6px">1-FIFO 2-Prep 3-Greeting</div></div><div><h4>Routines</h4><div id="rts"></div></div></div><div id="mW"></div></div>
+</div></div>
+<script>
+var APP_URL="https://script.google.com/macros/s/AKfycbxshwp3TchMKeBtXCFMfBcsVo4ZXkgFFgq7FWhuBHRdISqqrNop8OJpXbEn40Hlmwr5qA/exec";
+var D={"staff": [{"n": 27761, "nm": "Ali Mahfouz", "ps": "Store Manager", "dj": "23.10.2024", "st": "Active", "r": "", "m": "", "e": "", "sh": "10am-7pm"}, {"n": 23974, "nm": "Ambar Bahadur Sarki", "ps": "Service Crew", "dj": "20.03.2022", "st": "Active", "r": "Exit File", "m": "", "e": "", "sh": "07:00AM-06:30PM"}, {"n": 25984, "nm": "Abdul Malik", "ps": "Shift Manager", "dj": "21.01.2026", "st": "Active", "r": "Vacation", "m": "", "e": "", "sh": "07:00AM-06:30PM"}, {"n": 17220, "nm": "Mohammed Sarwat", "ps": "Crew Trainer", "dj": "", "st": "Active", "r": "", "m": "", "e": "", "sh": "Vacation"}, {"n": 28646, "nm": "Nouf Saleh Fakhriji", "ps": "Saudi Cashier", "dj": "02.07.2025", "st": "Active", "r": "", "m": "", "e": "", "sh": "11:00AM-08:00PM"}, {"n": 29302, "nm": "Faizal Khan", "ps": "Shift Manager", "dj": "26.01.2026", "st": "Active", "r": "", "m": "", "e": "", "sh": "06:30PM-06:00AM"}, {"n": 25783, "nm": "Marvin Lucas", "ps": "Second Assistant", "dj": "16.12.2008", "st": "", "r": "", "m": "", "e": "", "sh": ""}, {"n": 23980, "nm": "Narian Sunuuar", "ps": "Service Crew", "dj": "14.05.2021", "st": "", "r": "", "m": "", "e": "", "sh": "06:30PM-06:00AM"}, {"n": 29325, "nm": "Muzammil Siddique", "ps": "Shift Manager", "dj": "27.01.2026", "st": "", "r": "", "m": "0594571353", "e": "siddirue72003@gmai.com", "sh": "06:30PM-06:00AM"}, {"n": 23689, "nm": "Rahat Mahmud Rafi", "ps": "Shift Manager", "dj": "02.02.2022", "st": "", "r": "", "m": "0537190490", "e": "rahat98rafi@gmail.com", "sh": "06:30PM-06:00AM"}, {"n": 1111, "nm": "Shek", "ps": "Service Crew", "dj": "", "st": "", "r": "", "m": "", "e": "", "sh": "07:00AM-06:30PM"}], "tna": [{"n": "Welcome Orientation", "p": 100, "t": 6}, {"n": "Personal Hygiene", "p": 100, "t": 6}, {"n": "Food Safety", "p": 100, "t": 6}, {"n": "Cleanliness/Sanitation", "p": 100, "t": 6}, {"n": "Teamwork", "p": 100, "t": 6}, {"n": "Hospitality", "p": 50, "t": 3}, {"n": "Front Counter", "p": 50, "t": 2}, {"n": "Cashier", "p": 50, "t": 2}, {"n": "Drive Thru", "p": 50, "t": 2}, {"n": "French Fries", "p": 50, "t": 2}, {"n": "Broiler Products", "p": 50, "t": 2}, {"n": "Fried Products", "p": 50, "t": 2}, {"n": "Dressing Procedures", "p": 0, "t": 0}, {"n": "Opening Procedure", "p": 50, "t": 1}, {"n": "Closing Procedure", "p": 50, "t": 1}, {"n": "Preparation Station", "p": 67, "t": 2}, {"n": "Assembly Procedures", "p": 40, "t": 3}, {"n": "Driver", "p": 30, "t": 0}, {"n": "Crew Trainer", "p": 30, "t": 0}, {"n": "Shift Manager", "p": 20, "t": 1}], "totalCrew": 6, "plans": {"2026-05": [{"s": "Welcome Orientation", "c": "all Staff For Verify", "t": "Ali Mahfouz", "d": "2026-05-02"}, {"s": "Personal Hygiene", "c": "all Staff For Verify", "t": "Ali Mahfouz", "d": "2026-05-06"}, {"s": "Food Safety", "c": "Fisal, Malik", "t": "Ali Mahfouz", "d": "2026-05-07"}, {"s": "Cleanliness/Sanitation", "c": "Fisal", "t": "Abdulmalik", "d": "2026-05-08"}, {"s": "Teamwork", "c": "All Employee", "t": "Ali Mahfouz", "d": "2026-05-09"}, {"s": "Hospitality", "c": "Nouf, Fisal, Malik", "t": "Ali Mahfouz", "d": "2026-05-08"}, {"s": "Front Counter", "c": "Fisal, Narian", "t": "Ali Mahfouz", "d": "2026-05-10"}, {"s": "Cashier", "c": "Nouf, Narian, Fisal", "t": "Ali", "d": "2026-05-13"}, {"s": "Drive Thru", "c": "Nouf, Fisal", "t": "Ali", "d": "2026-05-11"}, {"s": "French Fries", "c": "Fisal, Nouf", "t": "Abdulmalik", "d": "2026-05-13"}, {"s": "Broiler Products", "c": "All Employee", "t": "Mr. Ali", "d": "2026-05-14"}, {"s": "Fried Products", "c": "Fisal, Malik", "t": "Ali", "d": "2026-05-17"}, {"s": "Dressing Procedures", "c": "Nouf, Fisal", "t": "Malik, Ali", "d": "2026-05-20"}, {"s": "Opening Procedure", "c": "Abdulalik", "t": "Rafy", "d": "2026-05-24"}, {"s": "Closing Procedure", "c": "Fisal, muzzamil", "t": "Rafy", "d": "2026-05-25"}, {"s": "Preparation Station", "c": "Fisal", "t": "Malik", "d": "2026-05-15"}, {"s": "Assembly Procedures", "c": "Fisal, muzzamil", "t": "Malik", "d": "2026-05-11"}]}, "schedule": {}};
+
+var CFG={url:APP_URL,branch:'308',mode:'offline'};
+var DN=['SAT','SUN','MON','TUE','WED','THU','FRI'];
+var DF=['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'];
+var MN=['','January','February','March','April','May','June','July','August','September','October','November','December'];
+var AL={malik:'Abdul Malik',abdulmalik:'Abdul Malik',abdulalik:'Abdul Malik',muzzamil:'Muzammil Siddique',muzammil:'Muzammil Siddique',muzamil:'Muzammil Siddique',shek:'Shek',shekh:'Shek',nouf:'Nouf Saleh Fakhriji',narian:'Narian Sunuuar',rafi:'Rahat Mahmud Rafi',rafy:'Rahat Mahmud Rafi',ali:'Ali Mahfouz','mr. ali':'Ali Mahfouz',marvin:'Marvin Lucas',sarwat:'Mohammed Sarwat',faizal:'Faizal Khan',fisal:'Faizal Khan'};
+
+// Init schedule
+D.staff.forEach(function(s){
+  if(!D.schedule[s.n]){D.schedule[s.n]={};
+  for(var i=1;i<=31;i++){
+    if(s.nm==='Mohammed Sarwat')D.schedule[s.n][i]='Vacation';
+    else if(s.nm==='Faizal Khan'&&i>=8)D.schedule[s.n][i]='Transfer';
+    else if((s.nm==='Ali Mahfouz'||s.nm==='Nouf Saleh Fakhriji')&&[2,9,16,23,30].indexOf(i)>=0)D.schedule[s.n][i]='OFF';
+    else if(s.nm==='Marvin Lucas'&&[4,11,18,25].indexOf(i)>=0)D.schedule[s.n][i]='OFF';
+    else D.schedule[s.n][i]=s.sh||'';
+  }}
+});
+
+var curM='2026-05',selE=null;
+
+function save(){try{localStorage.setItem('herfy_'+CFG.branch,JSON.stringify(D));var sv=document.getElementById('sv');sv.style.display='block';setTimeout(function(){sv.style.display='none'},800)}catch(e){}}
+function load(){try{var r=localStorage.getItem('herfy_'+CFG.branch);if(r){var d=JSON.parse(r);if(d.staff&&d.staff.length)D.staff=d.staff;if(d.tna&&d.tna.length)D.tna=d.tna;if(d.totalCrew!==undefined)D.totalCrew=d.totalCrew;if(d.schedule)D.schedule=d.schedule;if(d.plans)D.plans=d.plans}}catch(e){}}
+window.addEventListener('beforeunload',save);
+setInterval(save,30000);
+
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},2500)}
+
+function pullData(){
+  if(CFG.mode!=='online')return;
+  fetch(CFG.url+'?action=getAll&branch='+CFG.branch).then(function(r){return r.json()}).then(function(d){
+    if(d.staff&&d.staff.length)D.staff=d.staff.map(function(r){return{n:Number(r.empNo)||0,nm:r.name||'',ps:r.position||'',dj:r.dateJoin||'',st:r.status||'',r:r.remarks||'',m:r.mobile||'',e:r.email||'',sh:r.shift||''}});
+    save();refreshAll();toast('Data pulled')
+  }).catch(function(e){toast('Pull failed')})
+}
+
+function pushData(){
+  save();
+  if(CFG.mode!=='online'){toast('Saved locally');return}
+  var p=D.plans[curM]||[];
+  var body=JSON.stringify({action:'saveAll',branch:CFG.branch,
+    staff:D.staff.map(function(s){return{empNo:s.n,name:s.nm,position:s.ps,dateJoin:s.dj,status:s.st,remarks:s.r,mobile:s.m,email:s.e,shift:s.sh}}),
+    ctna:D.tna.map(function(t){return{station:t.n,percent:t.p,trained:t.t}}),
+    training:p.map(function(e){return{station:e.s,crewPerson:e.c,trainer:e.t,trainingDate:e.d}})
+  });
+  fetch(CFG.url,{method:'POST',headers:{'Content-Type':'text/plain'},body:body}).then(function(){toast('Pushed')}).catch(function(){toast('Saved locally')})
+}
+
+function connectDB(){
+  var u=document.getElementById('sUrl').value.trim();
+  var b=document.getElementById('sBranch').value.trim();
+  if(!u){toast('Enter URL');return}
+  CFG.url=u;CFG.branch=b;CFG.mode='online';
+  document.getElementById('setupPage').style.display='none';
+  document.getElementById('mainApp').style.display='block';
+  document.getElementById('brBdg').textContent=b;
+  document.getElementById('sStr').textContent=b;
+  load();initApp();pullData();
+}
+
+function startOffline(){
+  CFG.branch=document.getElementById('sBranch').value.trim()||'308';
+  CFG.mode='offline';load();
+  document.getElementById('setupPage').style.display='none';
+  document.getElementById('mainApp').style.display='block';
+  document.getElementById('brBdg').textContent=CFG.branch;
+  document.getElementById('sStr').textContent=CFG.branch;
+  initApp();toast('Offline - Branch '+CFG.branch);
+}
+
+function rn(s){
+  if(!s)return[];var l=s.toLowerCase().trim();
+  if(l.indexOf('all staff')>=0||l.indexOf('all employee')>=0)return D.staff.map(function(x){return x.nm});
+  var parts=s.split(/[,\/]+/);var out=[];
+  parts.forEach(function(x){
+    var k=x.trim().toLowerCase();if(!k)return;
+    if(AL[k])out.push(AL[k]);
+    else{var f=D.staff.find(function(s){return s.nm.toLowerCase().indexOf(k)>=0});if(f)out.push(f.nm);else out.push(x.trim())}
+  });
+  return out.filter(function(v,i,a){return a.indexOf(v)===i});
+}
+
+function ad(d,n){var r=new Date(d);r.setDate(r.getDate()+n);return r}
+function fn(d){return d.getDate()+'/'+(d.getMonth()+1)}
+function fiso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parseD(s){if(!s)return null;var p=s.split('-');return new Date(Number(p[0]),Number(p[1])-1,Number(p[2]),12,0,0)}
+function gsi(d){return(d.getDay()+1)%7}
+function gdn(d){return DN[gsi(d)]}
+function isOff(n,d){var v=D.schedule[n]?D.schedule[n][d.getDate()]:'';return v==='OFF'||v==='Vacation'||v==='Transfer'}
+function gSh(n,d){return D.schedule[n]?D.schedule[n][d.getDate()]||'':''}
+
+function go(id,b){document.querySelectorAll('.pg').forEach(function(p){p.classList.remove('a')});document.querySelectorAll('.tb').forEach(function(t){t.classList.remove('a')});document.getElementById('pg-'+id).classList.add('a');b.classList.add('a')}
+function doPrint(){var a=document.querySelector('.pg.a');if(!a)return;document.querySelectorAll('.pg').forEach(function(p){p.classList.remove('pa')});a.classList.add('pa');window.print()}
+function refreshAll(){pE();bStaff();bTNA();bSch();bCal()}
+
+function pE(){
+  var g=document.getElementById('eG');g.innerHTML='';
+  D.staff.forEach(function(s){
+    var b=document.createElement('button');
+    b.className='eb'+(selE&&selE.n===s.n?' sel':'');
+    b.innerHTML=s.nm+'<span class="en">#'+s.n+'</span>';
+    b.addEventListener('click',function(){selE=s;pE();bCal()});
+    g.appendChild(b);
+  });
+}
+
+function bCal(){
+  var mv=document.getElementById('calM').value;
+  if(!mv||!selE){document.getElementById('calB').innerHTML='<div style="text-align:center;padding:10px;color:#666">Select employee and month</div>';return}
+  var parts=mv.split('-');var y=Number(parts[0]),m=Number(parts[1]);
+  var mk=y+'-'+String(m).padStart(2,'0');
+  var e=selE;
+  document.getElementById('cTit').textContent='Crew Training Calendar H- '+CFG.branch;
+  document.getElementById('cTN').textContent=e.nm+' (#'+e.n+')';
+  document.getElementById('cMo').textContent='Month: '+MN[m]+' '+y;
+  var plan=D.plans[mk]||[];var dm={};
+  plan.forEach(function(p){
+    if(!p.d||!p.s)return;
+    if(p.d.substring(0,7)!==mk)return;
+    var names=rn(p.c);
+    if(names.indexOf(e.nm)<0)return;
+    var dd=parseD(p.d);
+    if(!dd||isOff(e.n,dd))return;
+    dm[p.d]={station:p.s,trainer:p.t};
+  });
+  var cur=new Date(y,m-1,1);while(gsi(cur)!==0)cur=ad(cur,-1);
+  var b=document.getElementById('calB');b.innerHTML='';
+  var rows=['Timing From/To','Station','Activities','Done/trainee sign','Trainer'];
+  var wn=0;
+  while(wn<5){
+    var days=[];for(var d=0;d<7;d++){days.push(new Date(cur));cur=ad(cur,1)}
+    var inM=days.filter(function(d){return d.getMonth()===m-1});
+    if(wn>0&&inM.length===0)break;
+    var show=wn===4?days.filter(function(d){return d.getMonth()===m-1}):days;
+    var h='<table class="wk"><tr><td class="lb">Day/ Date</td>';
+    show.forEach(function(d){h+='<th class="dy">'+(d.getMonth()===m-1?gdn(d)+' '+d.getDate():'')+'</th>'});
+    if(wn===4)h+='<td rowspan="6" style="background:#fff8dc;vertical-align:top;text-align:left;padding:3px;border:2px solid #000;width:100px"><b style="color:#c00;font-size:10px">ACTION STEPS</b><br><textarea rows="2" style="width:100%;font-size:8px;border:1px solid #ccc"></textarea></td>';
+    h+='</tr>';
+    rows.forEach(function(r){
+      h+='<tr><td class="lb">'+r+'</td>';
+      show.forEach(function(d){
+        var ds=fiso(d);var trn=dm[ds];var off=isOff(e.n,d);var v='';
+        if(off&&r==='Station')v=gSh(e.n,d);
+        else if(trn){
+          if(r==='Timing From/To')v=gSh(e.n,d)||e.sh||'';
+          if(r==='Station')v=trn.station;
+          if(r==='Activities')v=e.nm+' #'+e.n;
+          if(r==='Done/trainee sign')v='';
+          if(r==='Trainer')v=trn.trainer;
+        }
+        var bg=off?'background:#ffcccc':'';
+        h+='<td'+(bg?' style="'+bg+'"':'')+'><input value="'+v+'"'+(off?' style="background:#ffcccc;color:#c00"':'')+'></td>';
+      });
+      h+='</tr>';
+    });
+    h+='</table>';b.innerHTML+=h;wn++;
+  }
+}
+
+function bFile(){
+  var br=CFG.branch;
+  var h='<div class="ftit">Training File</div>';
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr"><div>';
+  h+='<div class="frow"><label>Employee Number:</label><input id="fEN"></div>';
+  h+='<div class="frow"><label>Employee Name:</label><input id="fNM"></div>';
+  h+='<div class="frow"><label>Position:</label><input id="fPS"></div>';
+  h+='<div class="frow"><label>Store:</label><input value="Herfy H# '+br+'"></div></div><div>';
+  h+='<div class="frow"><label>Joining Date:</label><input id="fJD"></div>';
+  h+='<div class="frow"><label>Mobile:</label><input id="fMB"></div>';
+  h+='<div class="frow"><label>Email:</label><input id="fEM"></div></div></div>';
+  h+='<div class="f3"><div><h4>File Content</h4><div style="font-size:11px;font-family:Garamond,serif">Signed Job Description<br>Monthly Training Calendar<br>SBS Forms<br>Performance Evaluation<br>Training Certificates<br>Disciplinary Action<br>Uniform Notes</div></div>';
+  h+='<div><h4>Career Path</h4><div style="display:grid;grid-template-columns:1fr 1fr;font-size:11px;font-family:Garamond,serif"><div>Crew/Cashier/Driver<br>Crew Trainer<br>Shift Manager<br>2nd Asst. Mngr<br>1st Asst. Manager</div><div>Restaurant Manager<br>Operation Consultant<br>Operation Manager<br>Operation Director</div></div></div>';
+  h+='<div class="sp"><h4>Score/Rating</h4><div style="font-size:11px;font-family:Garamond,serif"><span style="background:#0358e3;color:#fff;padding:0 4px">90-100</span> <span style="background:#fecece;padding:0 4px">A</span><br><span style="background:#0358e3;color:#fff;padding:0 4px">80-89</span> <span style="background:#fecece;padding:0 4px">B</span><br><span style="background:#0358e3;color:#fff;padding:0 4px">70-79</span> <span style="background:#fecece;padding:0 4px">C</span><br><span style="background:#0358e3;color:#fff;padding:0 4px">&lt;70</span> <span style="background:#fecece;padding:0 4px">D</span></div></div></div>';
+  h+='<div class="fsec">TRAINING PROGRAM</div><table class="ftbl"><tr><th>Courses</th><th>Date</th><th>Score</th><th>Program</th><th>Date</th><th>Score</th></tr>';
+  var courses=[['Crew Trainer Course (CTC)','Operation Consultant Course (OCC)'],['Shift Management Course (SMC)','Operation Manager Course (OMC)'],['Asst. Management Course (AMC)','Operation Director Course (ODC)'],['Restaurant Management Course (RMC)','']];
+  courses.forEach(function(c){h+='<tr><td class="cn">'+c[0]+'</td><td><input></td><td><input type="number" min="0" max="100" step="1"></td><td class="cn">'+c[1]+'</td><td>'+(c[1]?'<input>':'')+'</td><td>'+(c[1]?'<input type="number" min="0" max="100" step="1">':'')+'</td></tr>'});
+  h+='</table><div class="fsec">WORKSHOP</div><table class="ftbl"><tr><th>Workshop</th><th>Date</th><th>Score</th><th>Workshop</th><th>Date</th><th>Score</th></tr>';
+  var ws=[['Shift Management','Ordering'],['Hospitality','LSM'],['Equipment','Beverage'],['Scheduling','Chemical']];
+  ws.forEach(function(c){h+='<tr><td class="cn">'+c[0]+' Workshop</td><td><input></td><td><input type="number" min="0" max="100" step="1"></td><td class="cn">'+c[1]+' Workshop</td><td><input></td><td><input type="number" min="0" max="100" step="1"></td></tr>'});
+  h+='</table><div class="fsec">ON FLOOR TRAINING</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px">';
+  var secs=[{t:'Station',it:['French Fries','Fried Products','Oil Management','Broiler Products']},{t:'Service',it:['Front Counter','Drive-Thru','Home Delivery','Order Assembly']},{t:'Station',it:['Opening','Closing','Back Area','C.T/Shift Manager']}];
+  secs.forEach(function(s){h+='<table class="flt"><tr><th colspan="5">'+s.t+'</th></tr><tr><th></th><th>E1</th><th>E2</th><th>E3</th><th>E4</th></tr>';s.it.forEach(function(i){h+='<tr><td class="sn">'+i+'</td><td><input type="number" min="0" max="100" step="1"></td><td><input type="number" min="0" max="100" step="1"></td><td><input type="number" min="0" max="100" step="1"></td><td><input type="number" min="0" max="100" step="1"></td></tr>'});h+='</table>'});
+  h+='</div><div class="fsec">CERTIFICATION</div><table class="ftbl"><tr><th rowspan="2"></th><th colspan="3">CREW TRAINER</th><th colspan="3">SHIFT MANAGER</th><th colspan="3">RESTAURANT MANAGER</th></tr><tr><th>Station</th><th>Program</th><th>Workshop</th><th>Station</th><th>Program</th><th>Workshop</th><th>Station</th><th>Program</th><th>Workshop</th></tr>';
+  for(var r=0;r<6;r++){h+='<tr><td class="cn">'+(r%2===0?'Complete:':'Date:')+'</td>';for(var c=0;c<9;c++)h+='<td><input></td>';h+='</tr>'}
+  h+='</table>';
+  document.getElementById('fC').innerHTML=h;
+}
+
+function bTNA(){
+  var plan=D.plans[curM]||[];
+  var parts=curM.split('-');var cy=Number(parts[0]),cm=Number(parts[1]);
+  var h='<div class="ctit">'+CFG.branch+' Training Needs Analysis Worksheet</div>';
+  h+='<div style="font-size:10px;font-weight:700;margin:2px 0">If you think these recommendations are too high or low, change them.</div>';
+  h+='<div class="mtabs">';
+  for(var mi=1;mi<=12;mi++){
+    var mk='2026-'+String(mi).padStart(2,'0');
+    var has=D.plans[mk]&&D.plans[mk].length>0;
+    var cls='mtab'+(mk===curM?' act':'');
+    var sty=has&&mk!==curM?'border-color:#4CAF50;color:#4CAF50':'';
+    h+='<div class="'+cls+'" style="'+sty+'" onclick="switchMonth(\''+mk+'\')">'+MN[mi].substring(0,3)+(has?' *':'')+'</div>';
+  }
+  h+='</div>';
+  h+='<div style="display:flex;justify-content:space-between;margin:3px 0"><div style="font-size:14px;font-weight:700;color:#920000">Store: Herfy '+CFG.branch+'</div><div style="font-size:12px;font-weight:700;color:#920000">'+MN[cm]+' - '+cy+'</div></div>';
+  h+='<div style="display:flex;align-items:center;gap:3px;font-weight:700;font-size:9px;padding:3px;background:#f5f5f5;border:1px solid #ccc;margin:3px 0;flex-wrap:wrap"><span>Recommended %</span><span style="font-size:20px">X</span><span>Total Crew</span><input type="number" style="width:40px;background:#ff0;font-size:12px;font-weight:700;text-align:center;border:2px solid #000!important" id="TC" value="'+D.totalCrew+'" min="0" oninput="D.totalCrew=Number(this.value);rc();save()"><span style="font-size:20px">=</span><span>Available</span><span style="font-size:20px">-</span><span>Trained</span><span style="font-size:20px">=</span><span>Need</span></div>';
+  h+='<div class="cbdy"><div><table class="cttbl"><thead><tr><th style="width:130px;text-align:left">Station</th><th style="width:80px">%</th><th style="width:55px">Avail.</th><th style="width:70px;background:#ff0">Trained</th><th style="width:50px">Need</th></tr></thead><tbody>';
+  D.tna.forEach(function(s,i){
+    h+='<tr><td class="sn">'+s.n+'</td>';
+    h+='<td style="white-space:nowrap"><input type="number" min="0" max="100" step="1" value="'+s.p+'" style="width:50px;text-align:right;font-size:10px;font-weight:700" onchange="D.tna['+i+'].p=Number(this.value);rc();save()"><span style="font-weight:700;font-size:10px">%</span></td>';
+    h+='<td><input type="number" min="0" id="av'+i+'" style="width:40px;text-align:center;font-size:10px;font-weight:700;border:1px solid #999!important;background:#fff" onchange="rc()"></td>';
+    h+='<td style="background:#ff0"><input type="number" min="0" value="'+s.t+'" style="width:50px;text-align:center;font-size:10px;font-weight:700;background:#ff0;border:1px solid #000!important" onchange="D.tna['+i+'].t=Number(this.value);rc();save()"></td>';
+    h+='<td id="tn'+i+'" style="font-weight:700"></td></tr>';
+  });
+  h+='</tbody></table></div><div>';
+  h+='<div style="font-size:11px;font-weight:700;margin-bottom:2px">Existing Crew - '+MN[cm]+' '+cy+'</div>';
+  h+='<table class="ectbl"><tr><th>Station</th><th>Crew Person</th><th>Trainer</th><th>Date</th></tr>';
+  var rows=Math.max(plan.length+3,18);
+  for(var i=0;i<rows;i++){
+    var c=plan[i]||{s:'',c:'',t:'',d:''};
+    h+='<tr><td><input value="'+c.s+'" onchange="updP('+i+',\'s\',this.value)"></td>';
+    h+='<td><input value="'+c.c+'" onchange="updP('+i+',\'c\',this.value)"></td>';
+    h+='<td><input value="'+c.t+'" onchange="updP('+i+',\'t\',this.value)"></td>';
+    h+='<td><input type="date" value="'+c.d+'" onchange="updP('+i+',\'d\',this.value)"></td></tr>';
+  }
+  h+='</table>';
+  h+='<div style="font-size:8px;font-weight:700;margin-top:4px">* Complete 2 weeks before month * Completed by Store Manager * Auto-saved</div>';
+  h+='<div class="sig"><div class="sigb"><input class="sigl" value="Mr. Ali Mahfouz"><div class="sigll">Restaurant Manager</div></div><div class="sigb"><input class="sigl" value="Mr. AbuBaker Al Saddiq"><div class="sigll">Operation Consultant</div></div></div>';
+  h+='</div></div>';
+  document.getElementById('tC').innerHTML=h;
+  rc();
+}
+
+function rc(){
+  var tot=D.totalCrew;
+  D.tna.forEach(function(s,i){
+    var ac=Math.round(s.p/100*tot);
+    var el=document.getElementById('av'+i);
+    if(el&&el.value==='')el.value=ac;
+    var av=Number(el?el.value:ac)||ac;
+    var nd=av-s.t;
+    var nc=document.getElementById('tn'+i);
+    if(nc){nc.textContent=nd;nc.style.color=nd<0?'#c00':'#000'}
+  });
+}
+
+function switchMonth(mk){
+  curM=mk;
+  if(!D.plans[mk])D.plans[mk]=[];
+  document.getElementById('calM').value=mk;
+  bTNA();bCal();save();
+}
+
+function updP(i,f,v){
+  if(!D.plans[curM])D.plans[curM]=[];
+  while(D.plans[curM].length<=i)D.plans[curM].push({s:'',c:'',t:'',d:''});
+  D.plans[curM][i][f]=v;
+  save();bCal();
+}
+
+function bStaff(){
+  var h='';
+  D.staff.forEach(function(s,i){
+    h+='<tr><td>'+(i+1)+'</td>';
+    h+='<td><input value="'+s.n+'" onchange="D.staff['+i+'].n=Number(this.value);save()"></td>';
+    h+='<td><input value="'+s.nm+'" onchange="D.staff['+i+'].nm=this.value;save();pE()"></td>';
+    h+='<td><input value="'+s.ps+'" onchange="D.staff['+i+'].ps=this.value;save()"></td>';
+    h+='<td><input value="'+s.dj+'"></td><td><input value="'+s.st+'"></td>';
+    h+='<td><input value="'+s.r+'"></td><td><input value="'+s.m+'"></td><td><input value="'+s.e+'"></td></tr>';
+  });
+  document.getElementById('sB').innerHTML=h;
+}
+function addS(){D.staff.push({n:'',nm:'',ps:'',dj:'',st:'Active',r:'',m:'',e:'',sh:''});bStaff();pE();save()}
+
+function bSch(){
+  var mv=document.getElementById('schM').value;if(!mv)return;
+  var vw=document.getElementById('schV').value;
+  var parts=mv.split('-');var y=Number(parts[0]),m=Number(parts[1]);
+  var last=new Date(y,m,0);var tot=last.getDate();
+  var h='<table class="sctbl"><tr><th>Emp#</th><th>Name</th><th>Pos</th>';
+  if(vw==='month'){for(var d=1;d<=tot;d++){var dt=new Date(y,m-1,d);h+='<th>'+gdn(dt)+'<br>'+d+'</th>'}}
+  else{var ws=new Date(y,m-1,1);while(gsi(ws)!==0)ws=ad(ws,-1);for(var d=0;d<7;d++){var dt=ad(ws,d);h+='<th>'+gdn(dt)+'<br>'+fn(dt)+'</th>'}}
+  h+='</tr>';
+  D.staff.forEach(function(s){
+    h+='<tr><td>'+s.n+'</td><td style="text-align:left;font-weight:600;white-space:nowrap">'+s.nm+'</td><td style="white-space:nowrap">'+s.ps+'</td>';
+    if(vw==='month'){for(var d=1;d<=tot;d++){var v=D.schedule[s.n]?D.schedule[s.n][d]||'':'';var c=v==='OFF'?'off':v==='Vacation'?'vac':v==='Transfer'?'trf':'';h+='<td class="'+c+'"><input value="'+v+'" style="font-size:5px;'+(c?'background:inherit;font-weight:700':'')+'"></td>'}}
+    else{var ws2=new Date(y,m-1,1);while(gsi(ws2)!==0)ws2=ad(ws2,-1);for(var d=0;d<7;d++){var dt=ad(ws2,d);var v=D.schedule[s.n]?D.schedule[s.n][dt.getDate()]||'':'';var c=v==='OFF'?'off':v==='Vacation'?'vac':v==='Transfer'?'trf':'';h+='<td class="'+c+'"><input value="'+v+'" style="'+(c?'background:inherit;font-weight:700':'')+'"></td>'}}
+    h+='</tr>';
+  });
+  h+='</table>';document.getElementById('schB').innerHTML=h;
+}
+
+function bMgr(){
+  var mv=document.getElementById('mgrM').value;if(!mv)return;
+  var parts=mv.split('-');var y=Number(parts[0]),m=Number(parts[1]);
+  var last=new Date(y,m,0);
+  var RT=['Schedules','Training','Food Safety','Meetings','Perf.','Coach','Self Dev','Assessment'];
+  var rt='';RT.forEach(function(r){rt+='<div class="or2"><input type="checkbox" checked><span style="font-size:6px">'+r+'</span></div>'});
+  document.getElementById('rts').innerHTML=rt;
+  var cur=new Date(y,m-1,1);while(gsi(cur)!==0)cur=ad(cur,-1);
+  var cn=document.getElementById('mW');cn.innerHTML='';
+  var dt={0:'RAMCO',1:'ARGM',2:'Maint.',3:'Inv.',4:'QSC',5:'Clean',6:'Sales'};
+  var wk=0;
+  while(true){
+    var days=[];for(var d=0;d<7;d++){days.push(new Date(cur));cur=ad(cur,1)}
+    var inM=days.filter(function(d){return d.getMonth()===m-1});
+    if(inM.length===0&&wk>0)break;if(inM.length===0)continue;
+    var h='<table class="mt" style="margin-bottom:2px"><tr>';
+    days.forEach(function(d,di){if(d.getMonth()===m-1)h+='<th class="dc">'+DF[di]+'<br>'+fn(d)+'</th>'});
+    h+='</tr><tr>';inM.forEach(function(){h+='<td class="bk">Bank</td>'});
+    h+='</tr><tr>';days.forEach(function(d,di){if(d.getMonth()!==m-1)return;h+=di===6?'<td class="do">Off</td>':'<td class="sc">Sch:</td>'});
+    h+='</tr><tr>';days.forEach(function(d,di){if(d.getMonth()!==m-1)return;h+='<td><input value="'+(di===6?'Visit':di===0?'10-4PM':di===5?'4PM-2AM':'11-4PM')+'"></td>'});
+    h+='</tr><tr>';days.forEach(function(d,di){if(d.getMonth()!==m-1)return;h+=di===6?'<td></td>':'<td><input value="9PM-2AM"></td>'});
+    h+='</tr><tr>';days.forEach(function(d,di){if(d.getMonth()!==m-1)return;h+=di===1?'<td class="me"><input value="'+(dt[di]||'')+'"></td>':'<td class="tk"><input value="'+(dt[di]||'')+'"></td>'});
+    h+='</tr></table>';cn.innerHTML+=h;wk++;
+    if(cur>last&&gsi(cur)===0)break;
+  }
+}
+
+function initApp(){
+  document.getElementById('cTit').textContent='Crew Training Calendar H- '+CFG.branch;
+  document.getElementById('calM').value=curM;
+  document.getElementById('schM').value='2026-05';
+  document.getElementById('mgrM').value='2026-05';
+  pE();bFile();bTNA();bStaff();bSch();bMgr();
+}
+
+// Check for saved branches on load
+window.addEventListener('DOMContentLoaded',function(){
+  var sb=document.getElementById('savedBr');
+  var found=[];
+  for(var i=0;i<localStorage.length;i++){
+    var k=localStorage.key(i);
+    if(k.indexOf('herfy_')===0){
+      var br=k.replace('herfy_','').replace('cfg_','');
+      if(/^\d+$/.test(br))found.push(br);
+    }
+  }
+  // deduplicate
+  found=found.filter(function(v,i,a){return a.indexOf(v)===i});
+  if(found.length>0){
+    var h='<div style="margin-top:8px;text-align:center"><b>Previous:</b><br>';
+    found.forEach(function(br){
+      h+='<button onclick="document.getElementById(\'sBranch\').value=\''+br+'\';startOffline()" style="padding:4px 10px;margin:3px;background:#4CAF50;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:11px;font-weight:700">Branch '+br+'</button>';
+    });
+    h+='</div>';
+    sb.innerHTML=h;
+  }
+});
+
+</script></body></html>
